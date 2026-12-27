@@ -7,15 +7,10 @@ on:
 
 jobs:
   build-android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Remove problematic openjdk-r PPA
-        run: |
-          sudo add-apt-repository --remove ppa:openjdk-r/ppa -y || true
-          sudo apt update
 
       - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
@@ -23,7 +18,7 @@ jobs:
         with:
           workdir: MyScriptDMLAutoDungeon   # если buildozer.spec в подпапке
           buildozer_version: stable
-          image: kivy/buildozer:stable
+          image: kivy/buildozer:1.5.0
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
