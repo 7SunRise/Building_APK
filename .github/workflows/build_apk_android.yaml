@@ -12,6 +12,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Remove problematic openjdk-r PPA
+        run: |
+          sudo add-apt-repository --remove ppa:openjdk-r/ppa -y || true
+          sudo apt update
+
       - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         id: buildozer
