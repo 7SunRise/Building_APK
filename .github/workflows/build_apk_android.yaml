@@ -18,7 +18,7 @@ jobs:
         with:
           workdir: MyScriptDMLAutoDungeon   # если buildozer.spec в подпапке
           buildozer_version: stable
-          image: kivy/buildozer:latest
+          image: kivy/buildozer:stable
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
